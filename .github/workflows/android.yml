@@ -13,9 +13,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
-        with:
-          ref: main
+        run: |
+          mkdir source
+          curl --fail --location --retry 3 \
+            "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/tarball/${GITHUB_SHA}" \
+            | tar --extract --gzip --strip-components=1 --directory=source
+          cp --recursive source/. .
 
       - name: Set up Java
         uses: actions/setup-java@v4
